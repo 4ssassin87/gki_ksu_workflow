@@ -85,7 +85,7 @@ on:
         required: false
         type: boolean
         default: false
-      use_lz4_zstd:
+      use_zstd:
         required: false
         type: boolean
         default: false
@@ -118,7 +118,7 @@ jobs:
       DS_SUFFIX: ${{ inputs.use_droidspaces && '-DS' || '' }}
       SUSFS_SUFFIX: ${{ inputs.use_susfs && '-SUSFS' || '' }}
       ADIOS_SUFFIX: ${{ inputs.use_adios && inputs.kernel_version != '6.1' && '-ADIOS' || '' }}
-      ZRAM_SUFFIX: ${{ inputs.use_lz4_zstd && inputs.kernel_version == '6.12' && '-LZ4ZSTD' || '' }}
+      ZRAM_SUFFIX: ${{ inputs.use_zstd && '-ZSTD' || '' }}
       NM_SUFFIX: ${{ inputs.use_nomount && '-NM' || '' }}
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_COMPILERCHECK: content
@@ -498,12 +498,12 @@ jobs:
         run: |
           patch -p1 --forward --fuzz=3 < "${{ github.workspace }}/.github/patches/${{ steps.cfg.outputs.kmi_version }}/adios.patch"
 
-      - name: Apply LZ4/ZSTD ZRAM (6.12 only)
-        if: inputs.use_lz4_zstd && inputs.kernel_version == '6.12'
+      - name: Apply ZSTD ZRAM (6.1 only)
+        if: inputs.use_zstd
         working-directory: kernel_workspace/common
         run: |
-          patch --batch --forward -p1 < "${{ github.workspace }}/.github/patches/zram/lz4-1.10.0.patch"
-          patch --batch --forward -p1 < "${{ github.workspace }}/.github/patches/zram/zstd-1.5.7.patch"
+          patch --batch --forward -p1 < "${{ github.workspace }}/.github/patches/zram/zstd152-6.1.patch"
+          patch --batch --forward -p1 < "${{ github.workspace }}/.github/patches/zram/zstd157-6.1.patch"
 
       - name: Setup NoMount
         if: inputs.use_nomount
@@ -563,7 +563,7 @@ jobs:
           use_nomount: ${{ inputs.use_nomount }}
           use_fgetpriority: ${{ inputs.use_fgetpriority }}
           use_adios: ${{ inputs.use_adios }}
-          use_lz4_zstd: ${{ inputs.use_lz4_zstd }}
+          use_zstd: ${{ inputs.use_zstd }}
           midorisu_bk_hook_mode: ${{ inputs.midorisu_bk_hook_mode }}
           midorisu_xx_hook_mode: ${{ inputs.midorisu_xx_hook_mode }}
           ksu_debug: ${{ inputs.ksu_debug }}
