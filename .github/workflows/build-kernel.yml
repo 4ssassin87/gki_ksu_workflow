@@ -294,7 +294,7 @@ jobs:
       	if: inputs.use_perf_patches
         working-directory: kernel_workspace/common
         run: | 
-	  shopt -s nullglob
+	      shopt -s nullglob
     	  patches=("${{ github.workspace }}/.github/patches/perf/"*.patch)
 
     	  if [ ${#patches[@]} -eq 0 ]; then
