@@ -35,6 +35,10 @@ on:
         required: false
         type: boolean
         default: true
+      use_perf_patches:
+        required: false
+        type: boolean
+        default: true
       use_susfs:
         required: true
         type: boolean
@@ -285,6 +289,23 @@ jobs:
       - name: Apply TCP BBRv3
         working-directory: kernel_workspace/common
         run: patch --batch --forward --fuzz=3 --ignore-whitespace -p1 < "${{ github.workspace }}/.github/patches/${{ steps.cfg.outputs.kmi_version }}/bbrv3.patch"
+        
+      - name: Apply Performance Patches
+      	if: inputs.use_perf_patches
+        working-directory: kernel_workspace/common
+        run: | 
+	  shopt -s nullglob
+    	  patches=("${{ github.workspace }}/.github/patches/perf/"*.patch)
+
+    	  if [ ${#patches[@]} -eq 0 ]; then
+      		echo "No hay parches .patch para aplicar."
+      	  exit 0
+    	  fi
+
+    	  for p in "${patches[@]}"; do
+      		echo "Aplicando: $p"
+                patch --batch --forward -p1 --fuzz=3 --ignore-whitespace < "$p"
+    	  done
 
       - name: Setup KernelSU
         if: inputs.variant != 'None'

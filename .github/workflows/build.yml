@@ -117,6 +117,11 @@ on:
         required: true
         default: true
         type: boolean
+      use_perf_patches:
+        description: 'Performance Patches'
+        required: true
+        default: true
+        type: boolean
       enable_susfs:
         description: 'SUSFS'
         required: true
@@ -339,6 +344,7 @@ jobs:
       use_adios: ${{ inputs.use_adios }}
       use_zstd: ${{ inputs.use_zstd }}
       use_extra_features: ${{ inputs.use_extra_features }}
+      use_perf_patches: ${{ inputs.use_perf_patches }}
       use_susfs: ${{ matrix.susfs }}
       source_mirror: ${{ inputs.source_mirror }}
       use_ccache: ${{ inputs.use_ccache }}
@@ -667,6 +673,7 @@ jobs:
             - **TCP BBRv1 / BBRv3**: ✅${{ env.TCPCC_MODULE_LINK && format(' ({0})', env.TCPCC_MODULE_LINK) || '' }}
             - **VPNHide Next**: ${{ env.VPNHIDE_LINKS && format('✅ ({0})', env.VPNHIDE_LINKS) || (inputs.use_vpnhide && '✅' || '❌') }}
             - **NoMount**: ${{ env.NOMOUNT_LINKS && format('✅ ({0})', env.NOMOUNT_LINKS) || (inputs.use_nomount && '✅' || '❌') }}
+            - **Performance Patches**: ${{ inputs.use_perf_patches && '✅' || '❌' }}
             - **Compiler**: `clang-${{ env.CLANG_VERSION }}`${{ env.RUST_VERSION && format('　**Rust**: `{0}`', env.RUST_VERSION) || '' }}
           files: |
             release_zips/*.zip
