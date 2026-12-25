@@ -6,12 +6,13 @@
     "revisions": {
       "157": {
         "asb_date": "2025-12",
-        "default_r": "r33",
+        "default_r": "r34",
         "supported_r": [
-          "r33"
+          "r34",
+          "none"
         ],
-        "commit": "b683c07673ad1bfb31579ddb28ad01a76cdc3d11",
-        "commit_date": "2026-11-18 01:34:28 -0800"
+        "commit": "a32cc71af944a1714d6c1d0da4068080f7b5aafa",
+        "commit_date": "2026-12-21 12:03:41 +0000"
       },
       "182": {
         "asb_date": "2026-12",
